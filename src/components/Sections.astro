@@ -2,15 +2,67 @@
 const { title } = Astro.props;
 ---
 
-<section>
-  {title && <h2 class="mb-2 font-bold leading-6 text-2xl">{title}</h2>}
+<section data-reveal>
+  {title && <h2 class="mb-2 font-bold leading-6 text-2xl text-white">{title}</h2>}
   <slot/>
-<section>
+</section>
 
 <style>
-  section {
+  section[data-reveal] {
     max-width: 700px;
     margin: 0 auto 48px;
   }
-
 </style>
+
+<script>
+  import { animate, stagger } from "animejs";
+
+  const sections = document.querySelectorAll<HTMLElement>("section[data-reveal]");
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (prefersReducedMotion) {
+    // no-op: leave sections in their natural, fully visible state
+  } else if (!("IntersectionObserver" in window)) {
+    // no-op: leave sections in their natural, fully visible state
+  } else {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          animate(el, {
+            opacity: [0, 1],
+            translateY: [24, 0],
+            duration: 700,
+            ease: "outQuad",
+          });
+
+          const staggerItems = el.querySelectorAll<HTMLElement>("[data-stagger-item]");
+          if (staggerItems.length) {
+            animate(staggerItems, {
+              opacity: [0, 1],
+              scale: [0.9, 1],
+              duration: 500,
+              delay: stagger(40, { start: 150 }),
+              ease: "outQuad",
+            });
+          }
+
+          obs.unobserve(el);
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    sections.forEach((section) => {
+      section.style.opacity = "0";
+      section.style.transform = "translateY(24px)";
+      section.querySelectorAll<HTMLElement>("[data-stagger-item]").forEach((item) => {
+        item.style.opacity = "0";
+      });
+      observer.observe(section);
+    });
+  }
+</script>

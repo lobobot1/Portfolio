@@ -1,0 +1,29 @@
+---
+import Sections from "../Sections.astro";
+import { education } from "@cv";
+---
+
+<Sections title="Education">
+  <ul class="flex flex-col gap-4">
+    {
+      education.map(({ institution, area, studyType, note, startDate, endDate }) => (
+        <li>
+          <article>
+            <header class="flex justify-between items-start gap-2 flex-wrap">
+              <div>
+                <h3 class="font-semibold text-lg text-white">{institution}</h3>
+                <p class="text-gray-300">
+                  {studyType} — {area}
+                </p>
+              </div>
+              <time class="text-sm text-gray-300 bg-white/10 px-2 py-1 rounded-full whitespace-nowrap">
+                {startDate} – {endDate}
+              </time>
+            </header>
+            {note && <p class="text-sm text-gray-400 mt-1">{note}</p>}
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</Sections>

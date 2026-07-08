@@ -1,0 +1,17 @@
+---
+import Sections from "../Sections.astro";
+import { languages } from "@cv";
+---
+
+<Sections title="Languages">
+  <ul class="flex flex-wrap gap-x-10 gap-y-2">
+    {
+      languages.map(({ language, fluency }) => (
+        <li class="text-sm">
+          <strong class="text-white">{language}</strong>
+          <span class="text-gray-400"> — {fluency}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Sections>

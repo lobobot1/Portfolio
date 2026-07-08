@@ -4,13 +4,22 @@ import { skills } from "@cv";
 ---
 
 <Sections title={"Skills"}>
-  <ul class="inline-flex gap-2 flex-wrap px-2">
+  <div class="flex flex-col gap-3">
     {
-      skills.map(({ name }) => (
-        <li class="rounded-md bg-gray-800 px-2 py-1 font-medium text-base">
-          <span class="text-white">{name}</span>
-        </li>
+      skills.map(({ name, keywords }) => (
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+          <span class="text-sm font-semibold text-gray-400 sm:w-44 shrink-0">{name}</span>
+          <ul class="inline-flex gap-2 flex-wrap">
+            {
+              keywords.map((keyword) => (
+                <li data-stagger-item class="rounded-md bg-white/10 px-2 py-1 font-medium text-sm">
+                  <span class="text-white">{keyword}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       ))
     }
-  </ul>
+  </div>
 </Sections>

@@ -4,11 +4,11 @@ import Sections from "@/components/Sections.astro";
 import Mail from "@/icons/Mail.astro";
 import Phone from "@/icons/Phone.astro";
 import Github from "@/icons/Github.astro";
-import LinkedIn from "@/icons/LinkedIn.astro";
+import LinkedIn from "@/icons/Linkedin.astro";
 import Navigation from "@/icons/Navigation.astro";
 
 const { name, label, image, location, profiles, phone, email } = basics;
-const { address, postalCode, city, countryCode, region } = location;
+const { city, region, remoteNote } = location;
 
 const SOCIAL_ICONS: Record<string, any> = {
   Github,
@@ -19,29 +19,26 @@ const SOCIAL_ICONS: Record<string, any> = {
 <Sections>
   <div class="flex flex-row items-center justify-between gap-4">
     <div class="flex flex-col gap-2 pr-8">
-      <h1 class="text-[2rem]">
+      <h1 data-stagger-item class="text-[2rem] text-white">
         {name}
       </h1>
-      <h2 class="text-[#444] font-medium text-lg">
+      <h2 data-stagger-item class="text-gray-300 font-medium text-lg">
         {label}
       </h2>
-      <span class="flex items-center gap-1 text-sm tracking-tighter text-gray-500 ">
+      <span data-stagger-item class="flex items-center gap-1 text-sm tracking-tighter text-gray-400 ">
         <Navigation/>
-        {address}
-        {postalCode}
-        {city}
-        {countryCode}
-        {region}
+        {city}, {region} — {remoteNote}
       </span>
       <footer class="flex flex-row justify-evenly  gap-3 mt-2">
         {
           email && (
             <a
+              data-stagger-item
               href={`mailto:${email}`}
               title={`Enviar un correo electronico a ${name} al correo ${email}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-8 h-8 inline-flex items-center justify-center border-solid border rounded-lg border-[#eee] p-1 transition-all duration-300 ease-in-out hover:bg-[#eee]"
+              class="w-8 h-8 inline-flex items-center justify-center border-solid border rounded-lg border-white/15 text-white p-1 transition-all duration-300 ease-in-out hover:bg-white/10"
             >
               <Mail />
             </a>
@@ -50,11 +47,12 @@ const SOCIAL_ICONS: Record<string, any> = {
         {
           phone && (
             <a
+              data-stagger-item
               href={`tel:${phone}`}
               title={`Call  ${name} to ${phone}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-8 h-8 inline-flex items-center justify-center border-solid border rounded-lg border-[#eee] p-1 transition-all duration-300 ease-in-out hover:bg-[#eee]"
+              class="w-8 h-8 inline-flex items-center justify-center border-solid border rounded-lg border-white/15 text-white p-1 transition-all duration-300 ease-in-out hover:bg-white/10"
             >
               <Phone />
             </a>
@@ -66,11 +64,12 @@ const SOCIAL_ICONS: Record<string, any> = {
               const Icon = SOCIAL_ICONS[network];
               return(
                 <a
+                  data-stagger-item
                   href={url}
                   title={`Visit ${name} profile on ${network}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-8 h-8 inline-flex items-center justify-center border-solid border rounded-lg border-[#eee] p-1 transition-all duration-300 ease-in-out hover:bg-[#eee]"
+                  class="w-8 h-8 inline-flex items-center justify-center border-solid border rounded-lg border-white/15 text-white p-1 transition-all duration-300 ease-in-out hover:bg-white/10"
                 >
                   <Icon />
                 </a>
